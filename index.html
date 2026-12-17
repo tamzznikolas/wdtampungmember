@@ -5,52 +5,169 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Generator Format MAWARSLOT WD MEMBER</title>
   <style>
+    :root {
+      --bg-card: rgba(45, 7, 10, 0.86);
+      --bg-field: rgba(28, 5, 8, 0.9);
+      --bg-field-readonly: rgba(22, 4, 6, 0.92);
+      --border-gold: rgba(245, 197, 66, 0.38);
+      --border-focus: #ffd76a;
+      --text-primary: #fff8e7;
+      --text-secondary: #f5d896;
+      --text-muted: #c48b7e;
+      --gold-1: #ffd76a;
+      --gold-2: #d9931a;
+      --gold-3: #b06d0c;
+      --danger: #ff9c9c;
+    }
+
     * {
       box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
     body {
       margin: 0;
-      padding: 24px;
-      background-color: #f3f4f6;
-      color: #1f2937;
+      min-height: 100vh;
+      padding: 32px 18px;
+      color: var(--text-primary);
+      line-height: 1.5;
+      background-color: #3d0407;
+      background-image:
+        radial-gradient(circle at 50% 18%, rgba(217, 56, 30, 0.55), transparent 52%),
+        radial-gradient(circle at 15% 85%, rgba(245, 197, 66, 0.18), transparent 42%),
+        radial-gradient(circle at 85% 85%, rgba(245, 197, 66, 0.2), transparent 42%),
+        linear-gradient(160deg, #5c060c 0%, #3d0407 48%, #220204 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Pola kisi-kisi ornamen khas Chinese halus di background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40h20v-20h40v20h20M40 0v20h20v40h-20v20M40 80v-20h-20v-40h20v-20' fill='none' stroke='%23f5c542' stroke-width='1.5'/%3E%3Ccircle cx='40' cy='40' r='5' fill='none' stroke='%23f5c542' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-size: 80px 80px;
+      z-index: 0;
+    }
+
+    /* Layer ilustrasi mawar & peti harta karun emas di sudut latar */
+    .bg-art {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .rose-top-left {
+      position: absolute;
+      top: -24px;
+      left: -24px;
+      width: 220px;
+      opacity: 0.72;
+      filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.5));
+    }
+
+    .rose-top-right {
+      position: absolute;
+      top: -24px;
+      right: -24px;
+      width: 220px;
+      opacity: 0.72;
+      transform: scaleX(-1);
+      filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.5));
+    }
+
+    .treasure-bottom-left {
+      position: absolute;
+      bottom: -14px;
+      left: -10px;
+      width: 290px;
+      opacity: 0.78;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.65));
+    }
+
+    .treasure-bottom-right {
+      position: absolute;
+      bottom: -14px;
+      right: -10px;
+      width: 290px;
+      opacity: 0.78;
+      transform: scaleX(-1);
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.65));
+    }
+
+    @media (max-width: 760px) {
+      .rose-top-left,
+      .rose-top-right {
+        width: 140px;
+        opacity: 0.45;
+      }
+
+      .treasure-bottom-left,
+      .treasure-bottom-right {
+        width: 185px;
+        opacity: 0.42;
+      }
     }
 
     .container {
-      max-width: 780px;
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
       margin: 0 auto;
-      background: #ffffff;
-      padding: 24px;
-      border-radius: 12px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      background: linear-gradient(180deg, rgba(66, 9, 13, 0.88) 0%, rgba(36, 5, 8, 0.92) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.68),
+        0 0 36px rgba(245, 197, 66, 0.14),
+        inset 0 1px 0 rgba(255, 224, 130, 0.28);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
     }
 
     h1 {
-      margin-top: 0;
-      font-size: 20px;
-      text-align: center;
-      color: #111827;
-      margin-bottom: 20px;
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: linear-gradient(90deg, #fff3b0 0%, #f5c542 45%, #ffeb99 70%, #d9931a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(245, 197, 66, 0.25));
     }
 
     label {
       display: block;
+      font-size: 13px;
       font-weight: 600;
-      margin-bottom: 6px;
-      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      letter-spacing: 0.01em;
     }
 
     input[type="text"],
     textarea {
       width: 100%;
-      padding: 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      font-family: Consolas, Monaco, monospace;
+      padding: 12px 14px;
+      background-color: var(--bg-field);
+      color: var(--text-primary);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 13px;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     textarea {
@@ -58,88 +175,231 @@
       resize: vertical;
     }
 
+    textarea[readonly] {
+      background-color: var(--bg-field-readonly);
+    }
+
+    input[type="text"]::placeholder,
+    textarea::placeholder {
+      color: var(--text-muted);
+    }
+
     input[type="text"]:focus,
     textarea:focus {
-      border-color: #2563eb;
+      border-color: var(--border-focus);
+      background-color: rgba(42, 7, 10, 0.96);
+      box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.2);
     }
 
     .actions {
       display: flex;
       gap: 10px;
-      margin: 14px 0 20px;
+      margin: 14px 0 22px;
       flex-wrap: wrap;
     }
 
     button {
-      padding: 10px 16px;
-      border: none;
-      border-radius: 8px;
-      font-size: 14px;
+      padding: 10px 18px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: opacity 0.2s;
+      transition: filter 0.18s ease, transform 0.08s ease, background-color 0.18s ease;
     }
 
-    button:hover {
-      opacity: 0.9;
+    button:active {
+      transform: scale(0.98);
     }
 
     .btn-primary {
-      background-color: #2563eb;
-      color: #ffffff;
+      background: linear-gradient(135deg, #ffe28a 0%, #e6a825 50%, #b87309 100%);
+      color: #2b0709;
+      box-shadow: 0 8px 22px rgba(217, 147, 26, 0.32);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
     }
 
     .btn-success {
-      background-color: #16a34a;
-      color: #ffffff;
+      background: linear-gradient(135deg, rgba(245, 197, 66, 0.2) 0%, rgba(184, 115, 9, 0.28) 100%);
+      color: #ffe28a;
+      border-color: rgba(245, 197, 66, 0.45);
+    }
+
+    .btn-success:hover {
+      background: linear-gradient(135deg, rgba(245, 197, 66, 0.32) 0%, rgba(184, 115, 9, 0.42) 100%);
     }
 
     .btn-secondary {
-      background-color: #6b7280;
-      color: #ffffff;
+      background-color: rgba(74, 12, 16, 0.72);
+      color: var(--text-secondary);
+      border-color: var(--border-gold);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(98, 16, 22, 0.9);
+      color: #fff8e7;
+    }
+
+    .results-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        padding: 20px;
+        border-radius: 14px;
+      }
+
+      .results-row {
+        grid-template-columns: 1fr;
+      }
     }
 
     .result-box {
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(48, 8, 11, 0.72) 0%, rgba(28, 4, 6, 0.8) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
       padding: 16px;
-      margin-bottom: 18px;
     }
 
     .result-box .actions {
-      margin: 10px 0 0;
+      margin: 12px 0 0;
     }
 
     .manual-box {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px dashed #d1d5db;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border-gold);
     }
 
     .status {
       font-size: 13px;
-      margin-top: 10px;
-      min-height: 18px;
+      margin-top: 14px;
+      min-height: 20px;
+      font-weight: 500;
     }
 
     .status.error {
-      color: #dc2626;
+      color: var(--danger);
     }
 
     .status.success {
-      color: #16a34a;
+      color: #ffe28a;
     }
   </style>
 </head>
 <body>
+  <!-- Ornamen Latar: Bunga Mawar & Peti Harta Karun Emas -->
+  <div class="bg-art" aria-hidden="true">
+    <!-- Bunga Mawar Kiri Atas -->
+    <svg class="rose-top-left" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+      <g>
+        <!-- Daun emas gelap -->
+        <path d="M90 120 C40 135, 25 180, 65 185 C85 170, 95 145, 90 120 Z" fill="#1e4d2b" stroke="#f5c542" stroke-width="1.5"/>
+        <path d="M125 90 C155 45, 200 50, 185 88 C165 102, 140 102, 125 90 Z" fill="#163b21" stroke="#f5c542" stroke-width="1.5"/>
+        <!-- Kelopak luar mawar -->
+        <circle cx="98" cy="95" r="56" fill="#7a0918" stroke="#f5c542" stroke-width="1.5"/>
+        <path d="M52 78 C58 30, 120 22, 144 65 C115 48, 76 52, 52 78 Z" fill="#b30f27" stroke="#ffd76a" stroke-width="1.2"/>
+        <path d="M148 92 C156 142, 102 162, 62 132 C98 142, 132 122, 148 92 Z" fill="#9c0b20" stroke="#ffd76a" stroke-width="1.2"/>
+        <path d="M58 122 C28 92, 48 48, 92 52 C68 68, 62 96, 58 122 Z" fill="#c9122d" stroke="#ffd76a" stroke-width="1.2"/>
+        <!-- Kelopak tengah & spiral mawar -->
+        <circle cx="98" cy="95" r="34" fill="#d91632" stroke="#ffd76a" stroke-width="1.2"/>
+        <path d="M74 96 C74 72, 118 68, 122 94 C126 118, 86 126, 78 106 C74 92, 92 80, 104 86 C112 90, 110 104, 98 104 C90 104, 88 94, 96 92" fill="none" stroke="#ffe58f" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+    </svg>
+
+    <!-- Bunga Mawar Kanan Atas -->
+    <svg class="rose-top-right" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+      <g>
+        <path d="M90 120 C40 135, 25 180, 65 185 C85 170, 95 145, 90 120 Z" fill="#1e4d2b" stroke="#f5c542" stroke-width="1.5"/>
+        <path d="M125 90 C155 45, 200 50, 185 88 C165 102, 140 102, 125 90 Z" fill="#163b21" stroke="#f5c542" stroke-width="1.5"/>
+        <circle cx="98" cy="95" r="56" fill="#7a0918" stroke="#f5c542" stroke-width="1.5"/>
+        <path d="M52 78 C58 30, 120 22, 144 65 C115 48, 76 52, 52 78 Z" fill="#b30f27" stroke="#ffd76a" stroke-width="1.2"/>
+        <path d="M148 92 C156 142, 102 162, 62 132 C98 142, 132 122, 148 92 Z" fill="#9c0b20" stroke="#ffd76a" stroke-width="1.2"/>
+        <path d="M58 122 C28 92, 48 48, 92 52 C68 68, 62 96, 58 122 Z" fill="#c9122d" stroke="#ffd76a" stroke-width="1.2"/>
+        <circle cx="98" cy="95" r="34" fill="#d91632" stroke="#ffd76a" stroke-width="1.2"/>
+        <path d="M74 96 C74 72, 118 68, 122 94 C126 118, 86 126, 78 106 C74 92, 92 80, 104 86 C112 90, 110 104, 98 104 C90 104, 88 94, 96 92" fill="none" stroke="#ffe58f" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+    </svg>
+
+    <!-- Peti Harta Karun Emas Kiri Bawah -->
+    <svg class="treasure-bottom-left" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fff3b0"/>
+          <stop offset="50%" stop-color="#f5c542"/>
+          <stop offset="100%" stop-color="#b87309"/>
+        </linearGradient>
+        <linearGradient id="woodGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#7c1e16"/>
+          <stop offset="100%" stop-color="#3b0907"/>
+        </linearGradient>
+      </defs>
+      <!-- Tumpukan koin emas & batangan emas meluap -->
+      <ellipse cx="145" cy="118" rx="92" ry="38" fill="url(#goldGrad)"/>
+      <circle cx="88" cy="108" r="14" fill="#ffd76a" stroke="#9e6006" stroke-width="2"/>
+      <circle cx="115" cy="96" r="15" fill="#ffe58f" stroke="#9e6006" stroke-width="2"/>
+      <circle cx="144" cy="90" r="16" fill="#ffd76a" stroke="#9e6006" stroke-width="2"/>
+      <circle cx="174" cy="96" r="15" fill="#ffe58f" stroke="#9e6006" stroke-width="2"/>
+      <circle cx="198" cy="108" r="14" fill="#ffd76a" stroke="#9e6006" stroke-width="2"/>
+      <circle cx="128" cy="112" r="13" fill="#ffdf70" stroke="#9e6006" stroke-width="2"/>
+      <circle cx="160" cy="112" r="13" fill="#ffdf70" stroke="#9e6006" stroke-width="2"/>
+      <!-- Tutup peti terbuka -->
+      <path d="M52 108 L80 42 C125 22, 195 22, 224 46 L236 108 Z" fill="url(#woodGrad)" stroke="url(#goldGrad)" stroke-width="6"/>
+      <path d="M100 34 L94 108 M180 34 L190 108" stroke="url(#goldGrad)" stroke-width="5"/>
+      <!-- Badan peti harta karun -->
+      <rect x="44" y="114" width="200" height="96" rx="10" fill="url(#woodGrad)" stroke="url(#goldGrad)" stroke-width="7"/>
+      <rect x="86" y="114" width="12" height="96" fill="url(#goldGrad)"/>
+      <rect x="190" y="114" width="12" height="96" fill="url(#goldGrad)"/>
+      <!-- Kunci peti -->
+      <rect x="128" y="138" width="32" height="28" rx="6" fill="url(#goldGrad)" stroke="#5c2d00" stroke-width="2"/>
+      <circle cx="144" cy="150" r="4" fill="#3b0907"/>
+      <!-- Koin berserakan di depan peti -->
+      <ellipse cx="252" cy="204" rx="15" ry="7" fill="#ffd76a" stroke="#8a5204" stroke-width="1.5"/>
+      <ellipse cx="272" cy="212" rx="16" ry="7" fill="#ffe58f" stroke="#8a5204" stroke-width="1.5"/>
+      <ellipse cx="228" cy="214" rx="14" ry="6" fill="#f5c542" stroke="#8a5204" stroke-width="1.5"/>
+      <ellipse cx="254" cy="195" rx="14" ry="6" fill="#ffe58f" stroke="#8a5204" stroke-width="1.5"/>
+    </svg>
+
+    <!-- Peti Harta Karun Emas Kanan Bawah -->
+    <svg class="treasure-bottom-right" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="145" cy="118" rx="92" ry="38" fill="url(#goldGrad)"/>
+      <circle cx="88" cy="108" r="14" fill="#ffd76a" stroke="#9e6006" stroke-width="2"/>
+      <circle cx="115" cy="96" r="15" fill="#ffe58f" stroke="#9e6006" stroke-width="2"/>
+      <circle cx="144" cy="90" r="16" fill="#ffd76a" stroke="#9e6006" stroke-width="2"/>
+      <circle cx="174" cy="96" r="15" fill="#ffe58f" stroke="#9e6006" stroke-width="2"/>
+      <circle cx="198" cy="108" r="14" fill="#ffd76a" stroke="#9e6006" stroke-width="2"/>
+      <circle cx="128" cy="112" r="13" fill="#ffdf70" stroke="#9e6006" stroke-width="2"/>
+      <circle cx="160" cy="112" r="13" fill="#ffdf70" stroke="#9e6006" stroke-width="2"/>
+      <path d="M52 108 L80 42 C125 22, 195 22, 224 46 L236 108 Z" fill="url(#woodGrad)" stroke="url(#goldGrad)" stroke-width="6"/>
+      <path d="M100 34 L94 108 M180 34 L190 108" stroke="url(#goldGrad)" stroke-width="5"/>
+      <rect x="44" y="114" width="200" height="96" rx="10" fill="url(#woodGrad)" stroke="url(#goldGrad)" stroke-width="7"/>
+      <rect x="86" y="114" width="12" height="96" fill="url(#goldGrad)"/>
+      <rect x="190" y="114" width="12" height="96" fill="url(#goldGrad)"/>
+      <rect x="128" y="138" width="32" height="28" rx="6" fill="url(#goldGrad)" stroke="#5c2d00" stroke-width="2"/>
+      <circle cx="144" cy="150" r="4" fill="#3b0907"/>
+      <ellipse cx="252" cy="204" rx="15" ry="7" fill="#ffd76a" stroke="#8a5204" stroke-width="1.5"/>
+      <ellipse cx="272" cy="212" rx="16" ry="7" fill="#ffe58f" stroke="#8a5204" stroke-width="1.5"/>
+      <ellipse cx="228" cy="214" rx="14" ry="6" fill="#f5c542" stroke="#8a5204" stroke-width="1.5"/>
+      <ellipse cx="254" cy="195" rx="14" ry="6" fill="#ffe58f" stroke="#8a5204" stroke-width="1.5"/>
+    </svg>
+  </div>
+
   <div class="container">
-    <h1>Generator Format MAWARSLOT WD MEMBER</h1>
+    <div class="header">
+      <h1> MAWARSLOT WD MEMBER</h1>
+    </div>
 
     <label for="rawInput">Paste Data Mentah di Sini:</label>
     <textarea
       id="rawInput"
-      placeholder="Contoh:&#10;#30345683&#10;Request&#10;-&#10;&#9;Konci1235&#9;Standard Members&#9;DANA&#9;&#10;Supra drajat&#10;&#10;085353016406&#10;&#10;50,000 IDR"
+      placeholder="Masukkan format awal..."
     ></textarea>
 
     <div class="actions">
@@ -147,31 +407,34 @@
       <button type="button" class="btn-secondary" onclick="clearAll()">Bersihkan Semua</button>
     </div>
 
-    <!-- HASIL FORMAT 1 -->
-    <div class="result-box">
-      <label for="outputFormat1">Hasil Format 1:</label>
-      <textarea id="outputFormat1" readonly placeholder="Hasil format 1 akan muncul di sini..."></textarea>
-      <div class="actions">
-        <button type="button" class="btn-success" onclick="copyText(outputFormat1)">Salin Format 1</button>
+    <!-- HASIL FORMAT 1 & HASIL FORMAT 2 BERSEBELAHAN -->
+    <div class="results-row">
+      <!-- HASIL FORMAT 1 -->
+      <div class="result-box">
+        <label for="outputFormat1">Hasil Format 1:</label>
+        <textarea id="outputFormat1" readonly placeholder="Hasil format untuk lempar wd tampung..."></textarea>
+        <div class="actions">
+          <button type="button" class="btn-success" onclick="copyText(outputFormat1)">Salin Format 1</button>
+        </div>
+
+        <!-- TEKS MANUAL PENGIRIM DI BAWAH HASIL FORMAT 1 -->
+        <div class="manual-box">
+          <label for="manualText">Nama Rekening Pengirim :</label>
+          <input
+            type="text"
+            id="manualText"
+            placeholder="Tulis nama rekening pengirim disini..."
+          />
+        </div>
       </div>
 
-      <!-- TEKS MANUAL PENGIRIM DI BAWAH HASIL FORMAT 1 -->
-      <div class="manual-box">
-        <label for="manualText">Teks Manual Pengirim untuk Hasil Format 2 (Opsional):</label>
-        <input
-          type="text"
-          id="manualText"
-          placeholder="Kosongkan untuk default: <AKAN DIISI MANUAL>"
-        />
-      </div>
-    </div>
-
-    <!-- HASIL FORMAT 2 -->
-    <div class="result-box">
-      <label for="outputFormat2">Hasil Format 2:</label>
-      <textarea id="outputFormat2" readonly placeholder="Hasil format 2 akan muncul di sini..."></textarea>
-      <div class="actions">
-        <button type="button" class="btn-success" onclick="copyText(outputFormat2)">Salin Format 2</button>
+      <!-- HASIL FORMAT 2 -->
+      <div class="result-box">
+        <label for="outputFormat2">Hasil Format 2:</label>
+        <textarea id="outputFormat2" readonly placeholder="Hasil format 2 akan muncul di sini..."></textarea>
+        <div class="actions">
+          <button type="button" class="btn-success" onclick="copyText(outputFormat2)">Salin Format 2</button>
+        </div>
       </div>
     </div>
 

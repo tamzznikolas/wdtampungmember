@@ -41,7 +41,6 @@
       overflow-x: hidden;
     }
 
-    /* Pola kisi-kisi ornamen khas Chinese halus di background */
     body::before {
       content: "";
       position: fixed;
@@ -53,7 +52,6 @@
       z-index: 0;
     }
 
-    /* Layer ilustrasi mawar & peti harta karun emas di sudut latar */
     .bg-art {
       position: fixed;
       inset: 0;
@@ -266,6 +264,7 @@
       border: 1px solid var(--border-gold);
       border-radius: 12px;
       padding: 16px;
+      margin-bottom: 18px;
     }
 
     .result-box .actions {
@@ -295,26 +294,20 @@
   </style>
 </head>
 <body>
-  <!-- Ornamen Latar: Bunga Mawar & Peti Harta Karun Emas -->
   <div class="bg-art" aria-hidden="true">
-    <!-- Bunga Mawar Kiri Atas -->
     <svg class="rose-top-left" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
       <g>
-        <!-- Daun emas gelap -->
         <path d="M90 120 C40 135, 25 180, 65 185 C85 170, 95 145, 90 120 Z" fill="#1e4d2b" stroke="#f5c542" stroke-width="1.5"/>
         <path d="M125 90 C155 45, 200 50, 185 88 C165 102, 140 102, 125 90 Z" fill="#163b21" stroke="#f5c542" stroke-width="1.5"/>
-        <!-- Kelopak luar mawar -->
         <circle cx="98" cy="95" r="56" fill="#7a0918" stroke="#f5c542" stroke-width="1.5"/>
         <path d="M52 78 C58 30, 120 22, 144 65 C115 48, 76 52, 52 78 Z" fill="#b30f27" stroke="#ffd76a" stroke-width="1.2"/>
         <path d="M148 92 C156 142, 102 162, 62 132 C98 142, 132 122, 148 92 Z" fill="#9c0b20" stroke="#ffd76a" stroke-width="1.2"/>
         <path d="M58 122 C28 92, 48 48, 92 52 C68 68, 62 96, 58 122 Z" fill="#c9122d" stroke="#ffd76a" stroke-width="1.2"/>
-        <!-- Kelopak tengah & spiral mawar -->
         <circle cx="98" cy="95" r="34" fill="#d91632" stroke="#ffd76a" stroke-width="1.2"/>
         <path d="M74 96 C74 72, 118 68, 122 94 C126 118, 86 126, 78 106 C74 92, 92 80, 104 86 C112 90, 110 104, 98 104 C90 104, 88 94, 96 92" fill="none" stroke="#ffe58f" stroke-width="2.2" stroke-linecap="round"/>
       </g>
     </svg>
 
-    <!-- Bunga Mawar Kanan Atas -->
     <svg class="rose-top-right" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
       <g>
         <path d="M90 120 C40 135, 25 180, 65 185 C85 170, 95 145, 90 120 Z" fill="#1e4d2b" stroke="#f5c542" stroke-width="1.5"/>
@@ -328,7 +321,6 @@
       </g>
     </svg>
 
-    <!-- Peti Harta Karun Emas Kiri Bawah -->
     <svg class="treasure-bottom-left" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
@@ -341,7 +333,6 @@
           <stop offset="100%" stop-color="#3b0907"/>
         </linearGradient>
       </defs>
-      <!-- Tumpukan koin emas & batangan emas meluap -->
       <ellipse cx="145" cy="118" rx="92" ry="38" fill="url(#goldGrad)"/>
       <circle cx="88" cy="108" r="14" fill="#ffd76a" stroke="#9e6006" stroke-width="2"/>
       <circle cx="115" cy="96" r="15" fill="#ffe58f" stroke="#9e6006" stroke-width="2"/>
@@ -350,24 +341,19 @@
       <circle cx="198" cy="108" r="14" fill="#ffd76a" stroke="#9e6006" stroke-width="2"/>
       <circle cx="128" cy="112" r="13" fill="#ffdf70" stroke="#9e6006" stroke-width="2"/>
       <circle cx="160" cy="112" r="13" fill="#ffdf70" stroke="#9e6006" stroke-width="2"/>
-      <!-- Tutup peti terbuka -->
       <path d="M52 108 L80 42 C125 22, 195 22, 224 46 L236 108 Z" fill="url(#woodGrad)" stroke="url(#goldGrad)" stroke-width="6"/>
       <path d="M100 34 L94 108 M180 34 L190 108" stroke="url(#goldGrad)" stroke-width="5"/>
-      <!-- Badan peti harta karun -->
       <rect x="44" y="114" width="200" height="96" rx="10" fill="url(#woodGrad)" stroke="url(#goldGrad)" stroke-width="7"/>
       <rect x="86" y="114" width="12" height="96" fill="url(#goldGrad)"/>
       <rect x="190" y="114" width="12" height="96" fill="url(#goldGrad)"/>
-      <!-- Kunci peti -->
       <rect x="128" y="138" width="32" height="28" rx="6" fill="url(#goldGrad)" stroke="#5c2d00" stroke-width="2"/>
       <circle cx="144" cy="150" r="4" fill="#3b0907"/>
-      <!-- Koin berserakan di depan peti -->
       <ellipse cx="252" cy="204" rx="15" ry="7" fill="#ffd76a" stroke="#8a5204" stroke-width="1.5"/>
       <ellipse cx="272" cy="212" rx="16" ry="7" fill="#ffe58f" stroke="#8a5204" stroke-width="1.5"/>
       <ellipse cx="228" cy="214" rx="14" ry="6" fill="#f5c542" stroke="#8a5204" stroke-width="1.5"/>
       <ellipse cx="254" cy="195" rx="14" ry="6" fill="#ffe58f" stroke="#8a5204" stroke-width="1.5"/>
     </svg>
 
-    <!-- Peti Harta Karun Emas Kanan Bawah -->
     <svg class="treasure-bottom-right" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
       <ellipse cx="145" cy="118" rx="92" ry="38" fill="url(#goldGrad)"/>
       <circle cx="88" cy="108" r="14" fill="#ffd76a" stroke="#9e6006" stroke-width="2"/>
@@ -393,7 +379,7 @@
 
   <div class="container">
     <div class="header">
-      <h1> MAWARSLOT WD MEMBER</h1>
+      <h1>Generator Format MAWARSLOT WD MEMBER</h1>
     </div>
 
     <label for="rawInput">Paste Data Mentah di Sini:</label>
@@ -407,17 +393,14 @@
       <button type="button" class="btn-secondary" onclick="clearAll()">Bersihkan Semua</button>
     </div>
 
-    <!-- HASIL FORMAT 1 & HASIL FORMAT 2 BERSEBELAHAN -->
     <div class="results-row">
-      <!-- HASIL FORMAT 1 -->
       <div class="result-box">
         <label for="outputFormat1">Hasil Format 1:</label>
         <textarea id="outputFormat1" readonly placeholder="Hasil format untuk lempar wd tampung..."></textarea>
         <div class="actions">
-          <button type="button" class="btn-success" onclick="copyText(outputFormat1)">Salin Format 1</button>
+          <button type="button" class="btn-success" onclick="copyText(outputFormat1)">Salin Format 1 (Bold)</button>
         </div>
 
-        <!-- TEKS MANUAL PENGIRIM DI BAWAH HASIL FORMAT 1 -->
         <div class="manual-box">
           <label for="manualText">Nama Rekening Pengirim :</label>
           <input
@@ -428,12 +411,11 @@
         </div>
       </div>
 
-      <!-- HASIL FORMAT 2 -->
       <div class="result-box">
         <label for="outputFormat2">Hasil Format 2:</label>
         <textarea id="outputFormat2" readonly placeholder="Hasil format 2 akan muncul di sini..."></textarea>
         <div class="actions">
-          <button type="button" class="btn-success" onclick="copyText(outputFormat2)">Salin Format 2</button>
+          <button type="button" class="btn-success" onclick="copyText(outputFormat2)">Salin Format 2 (Bold)</button>
         </div>
       </div>
     </div>
@@ -451,6 +433,24 @@
     function setStatus(message, type = "") {
       statusMsg.textContent = message;
       statusMsg.className = "status " + type;
+    }
+
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function toBoldHtml(plainText) {
+      const lines = plainText.split("\n");
+      const htmlLines = lines.map((line) => {
+        if (!line.trim()) return "";
+        return `<b>${escapeHtml(line)}</b>`;
+      });
+      return `<div style="font-family: inherit;">${htmlLines.join("<br>")}</div>`;
     }
 
     function extractData(rawText) {
@@ -471,9 +471,8 @@
       const paymentMethod = tokens[amountIndex - 3];
 
       const maybeTier = tokens[amountIndex - 4];
-      const memberId = /member/i.test(maybeTier) && amountIndex >= 5
-        ? tokens[amountIndex - 5]
-        : maybeTier;
+      const hasTier = /member/i.test(maybeTier) && amountIndex >= 5;
+      const memberId = hasTier ? tokens[amountIndex - 5] : maybeTier;
 
       return {
         memberId,
@@ -524,7 +523,7 @@
         const data = extractData(input);
         outputFormat1.value = buildFormat1(data);
         outputFormat2.value = buildFormat2(data, manualText.value);
-        setStatus("Hasil Format 1 dan Format 2 berhasil dibuat!", "success");
+        setStatus("Format 1 dan Format 2 berhasil dibuat!", "success");
       } catch (err) {
         outputFormat1.value = "";
         outputFormat2.value = "";
@@ -539,13 +538,41 @@
         return;
       }
 
+      const htmlContent = toBoldHtml(text);
+
       try {
-        await navigator.clipboard.writeText(text);
-        setStatus("Hasil berhasil disalin ke clipboard!", "success");
+        if (navigator.clipboard && typeof ClipboardItem !== "undefined") {
+          const item = new ClipboardItem({
+            "text/html": new Blob([htmlContent], { type: "text/html" }),
+            "text/plain": new Blob([text], { type: "text/plain" })
+          });
+          await navigator.clipboard.write([item]);
+          setStatus("Hasil berhasil disalin dalam format BOLD!", "success");
+          return;
+        }
+        throw new Error("ClipboardItem tidak didukung");
       } catch {
-        textareaEl.select();
-        document.execCommand("copy");
-        setStatus("Hasil berhasil disalin!", "success");
+        const tempDiv = document.createElement("div");
+        tempDiv.innerHTML = htmlContent;
+        tempDiv.style.position = "fixed";
+        tempDiv.style.left = "-9999px";
+        document.body.appendChild(tempDiv);
+
+        const range = document.createRange();
+        range.selectNodeContents(tempDiv);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+
+        try {
+          document.execCommand("copy");
+          setStatus("Hasil berhasil disalin dalam format BOLD!", "success");
+        } catch {
+          setStatus("Gagal menyalin ke clipboard.", "error");
+        } finally {
+          selection.removeAllRanges();
+          document.body.removeChild(tempDiv);
+        }
       }
     }
 
